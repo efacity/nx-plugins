@@ -48,7 +48,7 @@ describe("SST Run Executor", () => {
   it("can run", async () => {
     await executor(version, context)
     expect(childProcess.exec).toHaveBeenCalledWith(
-      "sst version",
+      "npx sst version",
       expect.objectContaining({
         cwd: expect.stringContaining(
           path.join(context.root, context.projectsConfigurations.projects["proj"].root)
@@ -57,24 +57,7 @@ describe("SST Run Executor", () => {
         maxBuffer: LARGE_BUFFER,
       })
     )
-    expect(logger.debug).toHaveBeenLastCalledWith(`Executing command: sst version`)
-  })
-
-  it("can receive stage parameter", async () => {
-    await executor(deploy, context)
-    expect(childProcess.exec).toHaveBeenCalledWith(
-      "sst deploy --stage prd",
-      expect.objectContaining({
-        cwd: expect.stringContaining(
-          path.join(context.root, context.projectsConfigurations.projects["proj"].root)
-        ),
-        env: process.env,
-        maxBuffer: LARGE_BUFFER,
-      })
-    )
-    expect(logger.debug).toHaveBeenLastCalledWith(
-      `Executing command: npx npx sst version`
-    )
+    expect(logger.debug).toHaveBeenLastCalledWith(`Executing command: npx sst version`)
   })
 
   it("can receive stage parameter", async () => {
@@ -83,7 +66,7 @@ describe("SST Run Executor", () => {
       "npx sst deploy --stage prd",
       expect.objectContaining({
         cwd: expect.stringContaining(
-          path.join(context.root, context.workspace.projects["proj"].root)
+          path.join(context.root, context.projectsConfigurations.projects["proj"].root)
         ),
         env: process.env,
         maxBuffer: LARGE_BUFFER,
